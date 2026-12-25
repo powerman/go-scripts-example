@@ -4,16 +4,14 @@ package main
 
 import (
 	"github.com/alecthomas/kong"
-
-	"github.com/powerman/go-scripts-example/scripts/toc/internal"
 )
 
 func main() {
-	var cli internal.CLI
+	var cli CLI
 	ctx := kong.Parse(&cli,
 		kong.Description("Update tables of contents between <!-- toc --> and <!-- tocstop --> in markdown files."),
 		kong.UsageOnError(),
 	)
-	ctx.BindTo(internal.WireApp(), (*internal.App)(nil))
+	ctx.BindTo(WireApp(), (*App)(nil))
 	ctx.FatalIfErrorf(ctx.Run())
 }
